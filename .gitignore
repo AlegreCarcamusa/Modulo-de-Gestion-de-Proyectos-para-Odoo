@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Odoo
+*.log
+*.pot
+
+# VS Code
+.vscode/
+
+# Sistemas
+.DS_Store
+Thumbs.db
+
+# Entornos virtuales
+venv/
+.env/
+.venv/
+
+# Backups
+*.bak
+*.tmp

@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_project_management_proyecto_user,project.management.proyecto user,model_project_management_proyecto,base.group_user,1,1,1,1
+access_project_management_trabajo_user,project.management.trabajo user,model_project_management_trabajo,base.group_user,1,1,1,1
+access_project_management_actividad_user,project.management.actividad user,model_project_management_actividad,base.group_user,1,1,1,1

@@ -1,0 +1,111 @@
+<odoo>
+    <data>
+
+        <!-- ===================== VISTA LISTA ===================== -->
+        <record id="view_project_management_actividad_list" model="ir.ui.view">
+            <field name="name">project.management.actividad.list</field>
+            <field name="model">project.management.actividad</field>
+            <field name="arch" type="xml">
+                <list
+                    decoration-success="estado == 'finalizada'"
+                    decoration-danger="estado == 'cancelada'"
+                    decoration-warning="estado == 'revision'"
+                    decoration-info="estado == 'curso'"
+                >
+                    <field name="name" string="Actividad"/>
+                    <field name="trabajo_id"/>
+                    <field name="responsable_id"/>
+                    <field name="fecha_inicio"/>
+                    <field name="fecha_fin"/>
+                    <field name="estado" widget="badge"/>
+                    <field name="avance" widget="progressbar"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- ===================== VISTA FORMULARIO ===================== -->
+        <record id="view_project_management_actividad_form" model="ir.ui.view">
+            <field name="name">project.management.actividad.form</field>
+            <field name="model">project.management.actividad</field>
+            <field name="arch" type="xml">
+                <form string="Actividad">
+                    <header>
+                        <field
+                            name="estado"
+                            widget="statusbar"
+                            statusbar_visible="pendiente,curso,revision,finalizada,cancelada"
+                        />
+                        <button
+                            name="action_finalizar"
+                            type="object"
+                            string="Finalizar actividad"
+                            class="btn-primary"
+                            invisible="estado == 'finalizada'"
+                        />
+                    </header>
+                    <sheet>
+                        <group col="2">
+                            <group string="Informacion general">
+                                <field name="name" string="Nombre"/>
+                                <field name="trabajo_id"/>
+                                <field name="responsable_id"/>
+                                <field name="estado"/>
+                            </group>
+                            <group string="Fechas y avance">
+                                <field name="fecha_inicio"/>
+                                <field name="fecha_fin"/>
+                                <field name="avance" widget="progressbar"/>
+                            </group>
+                        </group>
+                        <group string="Detalle">
+                            <field name="detalle" nolabel="1"/>
+                        </group>
+                    </sheet>
+                    <chatter>
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </chatter>
+                </form>
+            </field>
+        </record>
+
+        <!-- Vista de busqueda simplificada y estable -->
+        <record id="view_project_management_actividad_search" model="ir.ui.view">
+            <field name="name">project.management.actividad.search.simple</field>
+            <field name="model">project.management.actividad</field>
+            <field name="arch" type="xml">
+                <search string="Actividades">
+                    <field name="name"/>
+                    <field name="trabajo_id"/>
+                    <field name="responsable_id"/>
+
+                    <searchpanel>
+                        <field name="estado" string="Estado"/>
+                        <field name="trabajo_id" string="Trabajo"/>
+                        <field name="responsable_id" string="Responsable"/>
+                    </searchpanel>
+
+                    <filter name="estado_pendiente" string="Pendiente" domain="[('estado', '=', 'pendiente')]"/>
+                    <filter name="estado_curso" string="En curso" domain="[('estado', '=', 'curso')]"/>
+                    <filter name="estado_revision" string="En revision" domain="[('estado', '=', 'revision')]"/>
+                    <filter name="estado_finalizada" string="Finalizada" domain="[('estado', '=', 'finalizada')]"/>
+                    <filter name="estado_cancelada" string="Cancelada" domain="[('estado', '=', 'cancelada')]"/>
+
+                    <separator/>
+                    <filter name="group_estado" string="Agrupar por estado" context="{'group_by': 'estado'}"/>
+                    <filter name="group_trabajo" string="Agrupar por trabajo" context="{'group_by': 'trabajo_id'}"/>
+                    <filter name="group_responsable" string="Agrupar por responsable" context="{'group_by': 'responsable_id'}"/>
+                </search>
+            </field>
+        </record>
+
+        <!-- ===================== ACCION ===================== -->
+        <record id="action_project_management_actividad" model="ir.actions.act_window">
+            <field name="name">Actividades</field>
+            <field name="res_model">project.management.actividad</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+    </data>
+</odoo>

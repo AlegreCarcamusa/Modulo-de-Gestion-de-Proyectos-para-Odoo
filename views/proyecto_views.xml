@@ -1,0 +1,146 @@
+<odoo>
+    <data>
+
+        <!-- ===================== VISTA LISTA ===================== -->
+        <record id="view_project_management_proyecto_list" model="ir.ui.view">
+            <field name="name">project.management.proyecto.list</field>
+            <field name="model">project.management.proyecto</field>
+            <field name="arch" type="xml">
+                <list
+                    decoration-success="estado == 'finalizado'"
+                    decoration-danger="estado == 'cancelado' or prioridad == 'urgente'"
+                    decoration-warning="estado == 'planificacion' or prioridad == 'alta'"
+                    decoration-info="estado == 'ejecucion'"
+                >
+                    <field name="name" string="Proyecto"/>
+                    <field name="responsable_id"/>
+                    <field name="fecha_inicio"/>
+                    <field name="fecha_fin"/>
+                    <field name="prioridad" widget="badge"/>
+                    <field name="estado" widget="badge"/>
+                    <field name="avance" widget="progressbar"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- ===================== VISTA FORMULARIO ===================== -->
+        <record id="view_project_management_proyecto_form" model="ir.ui.view">
+            <field name="name">project.management.proyecto.form</field>
+            <field name="model">project.management.proyecto</field>
+            <field name="arch" type="xml">
+                <form string="Proyecto">
+                    <header>
+                        <field
+                            name="estado"
+                            widget="statusbar"
+                            statusbar_visible="borrador,planificacion,ejecucion,finalizado,cancelado"
+                        />
+                        <button
+                            name="action_finalizar"
+                            type="object"
+                            string="Finalizar proyecto"
+                            class="btn-primary"
+                            invisible="estado == 'finalizado'"
+                        />
+                    </header>
+                    <sheet>
+                        <group col="2">
+                            <group string="Informacion general">
+                                <field name="name" string="Nombre"/>
+                                <field name="responsable_id"/>
+                                <field name="prioridad"/>
+                                <field name="estado"/>
+                            </group>
+                            <group string="Fechas y avance">
+                                <field name="fecha_inicio"/>
+                                <field name="fecha_fin"/>
+                                <field name="avance" widget="progressbar"/>
+                            </group>
+                        </group>
+                        <group string="Descripcion">
+                            <field name="descripcion" nolabel="1"/>
+                        </group>
+                        <notebook>
+                            <page string="Trabajos">
+                                <field name="trabajo_ids">
+                                    <list
+                                        decoration-success="estado == 'finalizado'"
+                                        decoration-warning="estado == 'revision'"
+                                        decoration-info="estado == 'progreso'"
+                                    >
+                                        <field name="name" string="Trabajo"/>
+                                        <field name="responsable_id"/>
+                                        <field name="fecha_inicio"/>
+                                        <field name="fecha_fin"/>
+                                        <field name="estado" widget="badge"/>
+                                        <field name="importancia" widget="badge"/>
+                                        <field name="avance" widget="progressbar"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <chatter>
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </chatter>
+                </form>
+            </field>
+        </record>
+
+        <!-- Vista de busqueda simplificada y estable -->
+        <record id="view_project_management_proyecto_search" model="ir.ui.view">
+            <field name="name">project.management.proyecto.search.simple</field>
+            <field name="model">project.management.proyecto</field>
+            <field name="arch" type="xml">
+                <search string="Proyectos">
+                    <field name="name"/>
+                    <field name="responsable_id"/>
+                    <field name="prioridad"/>
+                    <field name="fecha_inicio"/>
+                    <field name="fecha_fin"/>
+
+                    <searchpanel>
+                        <field name="estado" string="Estado"/>
+                        <field name="prioridad" string="Prioridad"/>
+                        <field name="responsable_id" string="Responsable"/>
+                    </searchpanel>
+
+                    <filter name="estado_borrador" string="Borrador" domain="[('estado', '=', 'borrador')]"/>
+                    <filter name="estado_planificacion" string="En planificacion" domain="[('estado', '=', 'planificacion')]"/>
+                    <filter name="estado_ejecucion" string="En ejecucion" domain="[('estado', '=', 'ejecucion')]"/>
+                    <filter name="estado_finalizado" string="Finalizado" domain="[('estado', '=', 'finalizado')]"/>
+                    <filter name="estado_cancelado" string="Cancelado" domain="[('estado', '=', 'cancelado')]"/>
+                    <filter name="con_responsable" string="Responsable" domain="[('responsable_id', '!=', False)]"/>
+
+                    <separator/>
+                    <filter name="con_fecha_inicio" string="Con fecha de inicio" domain="[('fecha_inicio', '!=', False)]"/>
+                    <filter name="con_fecha_fin" string="Con fecha de fin" domain="[('fecha_fin', '!=', False)]"/>
+                    <filter name="sin_fecha_fin" string="Sin fecha de fin" domain="[('fecha_fin', '=', False)]"/>
+                    <filter name="proyectos_activos" string="Proyectos activos" domain="[('fecha_inicio', '&lt;=', context_today()), ('fecha_fin', '&gt;=', context_today())]"/>
+                    <filter name="finalizados_con_fecha_fin" string="Finalizados con fecha de fin" domain="[('estado', '=', 'finalizado'), ('fecha_fin', '!=', False)]"/>
+
+                    <separator/>
+                    <filter name="prioridad_baja" string="Prioridad baja" domain="[('prioridad', '=', 'baja')]"/>
+                    <filter name="prioridad_media" string="Prioridad media" domain="[('prioridad', '=', 'media')]"/>
+                    <filter name="prioridad_alta" string="Prioridad alta" domain="[('prioridad', '=', 'alta')]"/>
+                    <filter name="prioridad_urgente" string="Prioridad urgente" domain="[('prioridad', '=', 'urgente')]"/>
+
+                    <separator/>
+                    <filter name="group_estado" string="Agrupar por estado" context="{'group_by': 'estado'}"/>
+                    <filter name="group_prioridad" string="Agrupar por prioridad" context="{'group_by': 'prioridad'}"/>
+                    <filter name="group_responsable" string="Agrupar por responsable" context="{'group_by': 'responsable_id'}"/>
+                </search>
+            </field>
+        </record>
+
+        <!-- ===================== ACCION ===================== -->
+        <record id="action_project_management_proyecto" model="ir.actions.act_window">
+            <field name="name">Proyectos</field>
+            <field name="res_model">project.management.proyecto</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+    </data>
+</odoo>

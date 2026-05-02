@@ -1,0 +1,354 @@
+<odoo>
+    <data>
+
+        <!-- Proyectos -->
+        <record id="project_demo_alpha" model="project.management.proyecto">
+            <field name="name">Implementacion ERP Alpha</field>
+            <field name="descripcion">Proyecto en ejecucion con tareas activas y en revision.</field>
+            <field name="responsable_id" ref="base.user_admin"/>
+            <field name="fecha_inicio">2026-01-01</field>
+            <field name="fecha_fin">2026-06-30</field>
+            <field name="prioridad">alta</field>
+            <field name="estado">ejecucion</field>
+        </record>
+
+        <record id="project_demo_beta" model="project.management.proyecto">
+            <field name="name">Plataforma Clientes Beta</field>
+            <field name="descripcion">Proyecto en planificacion para segundo semestre.</field>
+            <field name="responsable_id" ref="base.user_admin"/>
+            <field name="fecha_inicio">2026-07-01</field>
+            <field name="fecha_fin">2026-12-31</field>
+            <field name="prioridad">media</field>
+            <field name="estado">planificacion</field>
+        </record>
+
+        <record id="project_demo_gamma" model="project.management.proyecto">
+            <field name="name">Portal Interno Gamma</field>
+            <field name="descripcion">Proyecto en borrador pendiente de arranque formal.</field>
+            <field name="responsable_id" ref="base.user_admin"/>
+            <field name="fecha_inicio">2027-01-10</field>
+            <field name="fecha_fin">2027-05-31</field>
+            <field name="prioridad">urgente</field>
+            <field name="estado">borrador</field>
+        </record>
+
+        <!-- Trabajos proyecto Alpha -->
+        <record id="trabajo_alpha_analisis" model="project.management.trabajo">
+            <field name="name">Analisis funcional</field>
+            <field name="descripcion">Levantamiento y validacion de requerimientos.</field>
+            <field name="proyecto_id" ref="project_demo_alpha"/>
+            <field name="responsable_id" ref="base.user_admin"/>
+            <field name="fecha_inicio">2026-01-05</field>
+            <field name="fecha_fin">2026-02-28</field>
+            <field name="estado">progreso</field>
+            <field name="importancia">alta</field>
+        </record>
+
+        <record id="trabajo_alpha_desarrollo" model="project.management.trabajo">
+            <field name="name">Desarrollo de modulos</field>
+            <field name="descripcion">Construccion de funcionalidades clave del proyecto.</field>
+            <field name="proyecto_id" ref="project_demo_alpha"/>
+            <field name="responsable_id" ref="base.user_admin"/>
+            <field name="fecha_inicio">2026-03-01</field>
+            <field name="fecha_fin">2026-05-31</field>
+            <field name="estado">revision</field>
+            <field name="importancia">urgente</field>
+        </record>
+
+        <!-- Trabajos proyecto Beta -->
+        <record id="trabajo_beta_diseno" model="project.management.trabajo">
+            <field name="name">Diseno de arquitectura</field>
+            <field name="descripcion">Definicion tecnica de componentes y flujos.</field>
+            <field name="proyecto_id" ref="project_demo_beta"/>
+            <field name="responsable_id" ref="base.user_admin"/>
+            <field name="fecha_inicio">2026-07-05</field>
+            <field name="fecha_fin">2026-08-31</field>
+            <field name="estado">pendiente</field>
+            <field name="importancia">alta</field>
+        </record>
+
+        <record id="trabajo_beta_presupuesto" model="project.management.trabajo">
+            <field name="name">Plan de presupuesto</field>
+            <field name="descripcion">Costes, recursos y estimacion economica.</field>
+            <field name="proyecto_id" ref="project_demo_beta"/>
+            <field name="responsable_id" ref="base.user_admin"/>
+            <field name="fecha_inicio">2026-09-01</field>
+            <field name="fecha_fin">2026-10-15</field>
+            <field name="estado">pendiente</field>
+            <field name="importancia">media</field>
+        </record>
+
+        <record id="trabajo_beta_riesgos" model="project.management.trabajo">
+            <field name="name">Analisis de riesgos</field>
+            <field name="descripcion">Identificacion y mitigacion de riesgos principales.</field>
+            <field name="proyecto_id" ref="project_demo_beta"/>
+            <field name="responsable_id" ref="base.user_admin"/>
+            <field name="fecha_inicio">2026-10-16</field>
+            <field name="fecha_fin">2026-12-10</field>
+            <field name="estado">pendiente</field>
+            <field name="importancia">alta</field>
+        </record>
+
+        <!-- Trabajos proyecto Gamma -->
+        <record id="trabajo_gamma_kickoff" model="project.management.trabajo">
+            <field name="name">Preparacion kickoff</field>
+            <field name="descripcion">Plan inicial para el arranque del proyecto.</field>
+            <field name="proyecto_id" ref="project_demo_gamma"/>
+            <field name="responsable_id" ref="base.user_admin"/>
+            <field name="fecha_inicio">2027-01-15</field>
+            <field name="fecha_fin">2027-02-15</field>
+            <field name="estado">pendiente</field>
+            <field name="importancia">media</field>
+        </record>
+
+        <record id="trabajo_gamma_proveedores" model="project.management.trabajo">
+            <field name="name">Evaluacion de proveedores</field>
+            <field name="descripcion">Comparativa de opciones y seleccion preliminar.</field>
+            <field name="proyecto_id" ref="project_demo_gamma"/>
+            <field name="responsable_id" ref="base.user_admin"/>
+            <field name="fecha_inicio">2027-02-16</field>
+            <field name="fecha_fin">2027-04-15</field>
+            <field name="estado">pendiente</field>
+            <field name="importancia">baja</field>
+        </record>
+
+        <!-- Actividades trabajo_alpha_analisis -->
+        <record id="actividad_alpha_analisis_1" model="project.management.actividad">
+            <field name="name">Reunion con usuarios clave</field>
+            <field name="detalle">Recogida de necesidades y prioridades de negocio.</field>
+            <field name="trabajo_id" ref="trabajo_alpha_analisis"/>
+            <field name="responsable_id" ref="base.user_admin"/>
+            <field name="fecha_inicio">2026-01-06</field>
+            <field name="fecha_fin">2026-01-12</field>
+            <field name="estado">curso</field>
+            <field name="avance">25</field>
+        </record>
+
+        <record id="actividad_alpha_analisis_2" model="project.management.actividad">
+            <field name="name">Documento de alcance</field>
+            <field name="detalle">Definicion del alcance funcional inicial.</field>
+            <field name="trabajo_id" ref="trabajo_alpha_analisis"/>
+            <field name="responsable_id" ref="base.user_admin"/>
+            <field name="fecha_inicio">2026-01-13</field>
+            <field name="fecha_fin">2026-01-25</field>
+            <field name="estado">revision</field>
+            <field name="avance">50</field>
+        </record>
+
+        <record id="actividad_alpha_analisis_3" model="project.management.actividad">
+            <field name="name">Validacion de requerimientos</field>
+            <field name="detalle">Cierre de requerimientos con responsables.</field>
+            <field name="trabajo_id" ref="trabajo_alpha_analisis"/>
+            <field name="responsable_id" ref="base.user_admin"/>
+            <field name="fecha_inicio">2026-01-26</field>
+            <field name="fecha_fin">2026-02-05</field>
+            <field name="estado">finalizada</field>
+            <field name="avance">100</field>
+        </record>
+
+        <!-- Actividades trabajo_alpha_desarrollo -->
+        <record id="actividad_alpha_desarrollo_1" model="project.management.actividad">
+            <field name="name">Modelo de datos</field>
+            <field name="detalle">Definicion de entidades y relaciones.</field>
+            <field name="trabajo_id" ref="trabajo_alpha_desarrollo"/>
+            <field name="responsable_id" ref="base.user_admin"/>
+            <field name="fecha_inicio">2026-03-02</field>
+            <field name="fecha_fin">2026-03-20</field>
+            <field name="estado">curso</field>
+            <field name="avance">25</field>
+        </record>
+
+        <record id="actividad_alpha_desarrollo_2" model="project.management.actividad">
+            <field name="name">Implementacion backend</field>
+            <field name="detalle">Desarrollo de logica y servicios.</field>
+            <field name="trabajo_id" ref="trabajo_alpha_desarrollo"/>
+            <field name="responsable_id" ref="base.user_admin"/>
+            <field name="fecha_inicio">2026-03-21</field>
+            <field name="fecha_fin">2026-04-30</field>
+            <field name="estado">revision</field>
+            <field name="avance">50</field>
+        </record>
+
+        <record id="actividad_alpha_desarrollo_3" model="project.management.actividad">
+            <field name="name">Pruebas unitarias</field>
+            <field name="detalle">Verificacion de calidad del codigo desarrollado.</field>
+            <field name="trabajo_id" ref="trabajo_alpha_desarrollo"/>
+            <field name="responsable_id" ref="base.user_admin"/>
+            <field name="fecha_inicio">2026-05-01</field>
+            <field name="fecha_fin">2026-05-20</field>
+            <field name="estado">finalizada</field>
+            <field name="avance">100</field>
+        </record>
+
+        <!-- Actividades trabajo_beta_diseno -->
+        <record id="actividad_beta_diseno_1" model="project.management.actividad">
+            <field name="name">Mapa de procesos</field>
+            <field name="detalle">Definicion de procesos objetivo.</field>
+            <field name="trabajo_id" ref="trabajo_beta_diseno"/>
+            <field name="responsable_id" ref="base.user_admin"/>
+            <field name="fecha_inicio">2026-07-06</field>
+            <field name="fecha_fin">2026-07-20</field>
+            <field name="estado">pendiente</field>
+            <field name="avance">25</field>
+        </record>
+
+        <record id="actividad_beta_diseno_2" model="project.management.actividad">
+            <field name="name">Diseno de integraciones</field>
+            <field name="detalle">Arquitectura de integraciones externas.</field>
+            <field name="trabajo_id" ref="trabajo_beta_diseno"/>
+            <field name="responsable_id" ref="base.user_admin"/>
+            <field name="fecha_inicio">2026-07-21</field>
+            <field name="fecha_fin">2026-08-10</field>
+            <field name="estado">curso</field>
+            <field name="avance">50</field>
+        </record>
+
+        <record id="actividad_beta_diseno_3" model="project.management.actividad">
+            <field name="name">Version de arquitectura</field>
+            <field name="detalle">Entrega de propuesta de arquitectura final.</field>
+            <field name="trabajo_id" ref="trabajo_beta_diseno"/>
+            <field name="responsable_id" ref="base.user_admin"/>
+            <field name="fecha_inicio">2026-08-11</field>
+            <field name="fecha_fin">2026-08-25</field>
+            <field name="estado">revision</field>
+            <field name="avance">50</field>
+        </record>
+
+        <!-- Actividades trabajo_beta_presupuesto -->
+        <record id="actividad_beta_presupuesto_1" model="project.management.actividad">
+            <field name="name">Estimacion de horas</field>
+            <field name="detalle">Calculo de esfuerzo por fase.</field>
+            <field name="trabajo_id" ref="trabajo_beta_presupuesto"/>
+            <field name="responsable_id" ref="base.user_admin"/>
+            <field name="fecha_inicio">2026-09-02</field>
+            <field name="fecha_fin">2026-09-12</field>
+            <field name="estado">pendiente</field>
+            <field name="avance">25</field>
+        </record>
+
+        <record id="actividad_beta_presupuesto_2" model="project.management.actividad">
+            <field name="name">Costes de licencias</field>
+            <field name="detalle">Evaluacion de costes por herramienta.</field>
+            <field name="trabajo_id" ref="trabajo_beta_presupuesto"/>
+            <field name="responsable_id" ref="base.user_admin"/>
+            <field name="fecha_inicio">2026-09-13</field>
+            <field name="fecha_fin">2026-09-25</field>
+            <field name="estado">curso</field>
+            <field name="avance">50</field>
+        </record>
+
+        <record id="actividad_beta_presupuesto_3" model="project.management.actividad">
+            <field name="name">Aprobacion interna</field>
+            <field name="detalle">Revision del plan economico con direccion.</field>
+            <field name="trabajo_id" ref="trabajo_beta_presupuesto"/>
+            <field name="responsable_id" ref="base.user_admin"/>
+            <field name="fecha_inicio">2026-09-26</field>
+            <field name="fecha_fin">2026-10-08</field>
+            <field name="estado">revision</field>
+            <field name="avance">50</field>
+        </record>
+
+        <!-- Actividades trabajo_beta_riesgos -->
+        <record id="actividad_beta_riesgos_1" model="project.management.actividad">
+            <field name="name">Riesgos operativos</field>
+            <field name="detalle">Inventario de riesgos funcionales y operativos.</field>
+            <field name="trabajo_id" ref="trabajo_beta_riesgos"/>
+            <field name="responsable_id" ref="base.user_admin"/>
+            <field name="fecha_inicio">2026-10-17</field>
+            <field name="fecha_fin">2026-10-28</field>
+            <field name="estado">pendiente</field>
+            <field name="avance">25</field>
+        </record>
+
+        <record id="actividad_beta_riesgos_2" model="project.management.actividad">
+            <field name="name">Plan de mitigacion</field>
+            <field name="detalle">Medidas preventivas y planes de contingencia.</field>
+            <field name="trabajo_id" ref="trabajo_beta_riesgos"/>
+            <field name="responsable_id" ref="base.user_admin"/>
+            <field name="fecha_inicio">2026-10-29</field>
+            <field name="fecha_fin">2026-11-15</field>
+            <field name="estado">curso</field>
+            <field name="avance">50</field>
+        </record>
+
+        <record id="actividad_beta_riesgos_3" model="project.management.actividad">
+            <field name="name">Informe de riesgos</field>
+            <field name="detalle">Documento consolidado para seguimiento.</field>
+            <field name="trabajo_id" ref="trabajo_beta_riesgos"/>
+            <field name="responsable_id" ref="base.user_admin"/>
+            <field name="fecha_inicio">2026-11-16</field>
+            <field name="fecha_fin">2026-11-30</field>
+            <field name="estado">revision</field>
+            <field name="avance">50</field>
+        </record>
+
+        <!-- Actividades trabajo_gamma_kickoff -->
+        <record id="actividad_gamma_kickoff_1" model="project.management.actividad">
+            <field name="name">Agenda de inicio</field>
+            <field name="detalle">Preparacion de agenda y objetivos de kickoff.</field>
+            <field name="trabajo_id" ref="trabajo_gamma_kickoff"/>
+            <field name="responsable_id" ref="base.user_admin"/>
+            <field name="fecha_inicio">2027-01-16</field>
+            <field name="fecha_fin">2027-01-24</field>
+            <field name="estado">pendiente</field>
+            <field name="avance">25</field>
+        </record>
+
+        <record id="actividad_gamma_kickoff_2" model="project.management.actividad">
+            <field name="name">Lista de asistentes</field>
+            <field name="detalle">Confirmacion de participantes clave.</field>
+            <field name="trabajo_id" ref="trabajo_gamma_kickoff"/>
+            <field name="responsable_id" ref="base.user_admin"/>
+            <field name="fecha_inicio">2027-01-25</field>
+            <field name="fecha_fin">2027-02-05</field>
+            <field name="estado">curso</field>
+            <field name="avance">50</field>
+        </record>
+
+        <record id="actividad_gamma_kickoff_3" model="project.management.actividad">
+            <field name="name">Sesion de apertura</field>
+            <field name="detalle">Ejecucion de sesion formal de inicio.</field>
+            <field name="trabajo_id" ref="trabajo_gamma_kickoff"/>
+            <field name="responsable_id" ref="base.user_admin"/>
+            <field name="fecha_inicio">2027-02-06</field>
+            <field name="fecha_fin">2027-02-12</field>
+            <field name="estado">revision</field>
+            <field name="avance">50</field>
+        </record>
+
+        <!-- Actividades trabajo_gamma_proveedores -->
+        <record id="actividad_gamma_proveedores_1" model="project.management.actividad">
+            <field name="name">Solicitud de propuestas</field>
+            <field name="detalle">Envio de RFP a proveedores preseleccionados.</field>
+            <field name="trabajo_id" ref="trabajo_gamma_proveedores"/>
+            <field name="responsable_id" ref="base.user_admin"/>
+            <field name="fecha_inicio">2027-02-17</field>
+            <field name="fecha_fin">2027-03-02</field>
+            <field name="estado">pendiente</field>
+            <field name="avance">25</field>
+        </record>
+
+        <record id="actividad_gamma_proveedores_2" model="project.management.actividad">
+            <field name="name">Comparativa tecnica</field>
+            <field name="detalle">Evaluacion de capacidades y arquitectura.</field>
+            <field name="trabajo_id" ref="trabajo_gamma_proveedores"/>
+            <field name="responsable_id" ref="base.user_admin"/>
+            <field name="fecha_inicio">2027-03-03</field>
+            <field name="fecha_fin">2027-03-20</field>
+            <field name="estado">curso</field>
+            <field name="avance">50</field>
+        </record>
+
+        <record id="actividad_gamma_proveedores_3" model="project.management.actividad">
+            <field name="name">Seleccion preliminar</field>
+            <field name="detalle">Decision de shortlist para siguiente fase.</field>
+            <field name="trabajo_id" ref="trabajo_gamma_proveedores"/>
+            <field name="responsable_id" ref="base.user_admin"/>
+            <field name="fecha_inicio">2027-03-21</field>
+            <field name="fecha_fin">2027-04-10</field>
+            <field name="estado">revision</field>
+            <field name="avance">50</field>
+        </record>
+
+    </data>
+</odoo>

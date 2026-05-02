@@ -1,0 +1,29 @@
+<odoo>
+    <data>
+        <menuitem id="menu_project_management_root" name="Gestión de Proyectos" sequence="10"/>
+
+        <menuitem
+            id="menu_project_management_proyectos"
+            name="Proyectos"
+            parent="menu_project_management_root"
+            action="action_project_management_proyecto"
+            sequence="10"
+        />
+
+        <menuitem
+            id="menu_project_management_trabajos"
+            name="Trabajos"
+            parent="menu_project_management_root"
+            action="action_project_management_trabajo"
+            sequence="20"
+        />
+
+        <menuitem
+            id="menu_project_management_actividades"
+            name="Actividades"
+            parent="menu_project_management_root"
+            action="action_project_management_actividad"
+            sequence="30"
+        />
+    </data>
+</odoo>
